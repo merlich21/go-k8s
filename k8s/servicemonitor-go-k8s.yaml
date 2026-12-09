@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: go-k8s-servicemonitor
+  namespace: monitoring
+  labels:
+    release: kps
+spec:
+  namespaceSelector:
+    matchNames:
+      - go-k8s
+  selector:
+    matchLabels:
+      app: go-k8s-service
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 10s

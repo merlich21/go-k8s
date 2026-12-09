@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: go-k8s-service
+  namespace: go-k8s
+  labels:
+    app: go-k8s-service
+spec:
+  selector:
+    app: go-k8s-app
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
