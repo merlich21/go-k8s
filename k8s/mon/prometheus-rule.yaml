@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: go-k8s-rules
+  namespace: monitoring
+  labels:
+    release: mon
+spec:
+  groups:
+    - name: go-k8s-alerts
+      rules:
+        - alert: HighAnomalyRate
+          expr: rate(anomalies_total[1m]) > 5
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High anomaly rate in go-k8s-service"
+            description: "Anomalies per minute are above 5 for more than 1 minute."

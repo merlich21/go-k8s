@@ -7,7 +7,7 @@ spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: go-k8s-deployment
+    name: go-k8s-service
   minReplicas: 2
   maxReplicas: 5
   metrics:

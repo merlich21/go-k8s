@@ -1,0 +1,16 @@
+alertmanager:
+  enabled: true
+kubeEtcd:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+grafana:
+  adminPassword: admin12345
+  sidercar:
+    datasources:
+      alertmanager:
+        enabled: true

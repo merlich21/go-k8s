@@ -4,7 +4,7 @@ metadata:
   name: go-k8s-servicemonitor
   namespace: monitoring
   labels:
-    release: kps
+    release: mon
 spec:
   namespaceSelector:
     matchNames:

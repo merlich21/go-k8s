@@ -1,0 +1,135 @@
+{
+    "title": "go-k8s-service",
+    "schemaVersion": 39,
+    "version": 1,
+    "refresh": "10s",
+    "tags": [
+        "go",
+        "k8s",
+        "prometheus"
+    ],
+    "templating": {
+        "list": [
+            {
+                "name": "DS_PROMETHEUS",
+                "type": "datasource",
+                "query": "prometheus",
+                "current": {
+                    "text": "Prometheus",
+                    "value": "Prometheus"
+                }
+            }
+        ]
+    },
+    "panels": [
+        {
+            "id": 1,
+            "type": "timeseries",
+            "title": "Ingest RPS (req/s)",
+            "gridPos": {
+                "h": 8,
+                "w": 24,
+                "x": 0,
+                "y": 0
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "expr": "rate(http_requests_total{path=\\\"/ingest\\\"}[1m])"
+                }
+            ],
+            "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+            }
+        },
+        {
+            "id": 2,
+            "type": "timeseries",
+            "title": "p95 ingest latency (ms)",
+            "gridPos": {
+                "h": 8,
+                "w": 24,
+                "x": 0,
+                "y": 8
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "expr": "histogram_quantile(0.95, rate(ingest_latency_ms_bucket[1m]))"
+                }
+            ],
+            "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+            }
+        },
+        {
+            "id": 3,
+            "type": "timeseries",
+            "title": "Anomalies per minute",
+            "gridPos": {
+                "h": 8,
+                "w": 24,
+                "x": 0,
+                "y": 16
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "expr": "rate(anomalies_total[1m])"
+                }
+            ],
+            "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+            }
+        },
+        {
+            "id": 4,
+            "type": "timeseries",
+            "title": "Rolling avg/std RPS",
+            "gridPos": {
+                "h": 8,
+                "w": 24,
+                "x": 0,
+                "y": 24
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "expr": "rolling_avg_rps"
+                },
+                {
+                    "refId": "B",
+                    "expr": "rolling_std_rps"
+                }
+            ],
+            "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+            }
+        },
+        {
+            "id": 5,
+            "type": "timeseries",
+            "title": "HPA replicas (kubectl)",
+            "gridPos": {
+                "h": 6,
+                "w": 24,
+                "x": 0,
+                "y": 32
+            },
+            "targets": [
+                {
+                    "refId": "A",
+                    "expr": "kube_deployment_status_replicas_available{deployment=\\\"go-ai-service\\\",namespace=\\\"go-ai\\\"}"
+                }
+            ],
+            "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+            }
+        }
+    ]
+}
